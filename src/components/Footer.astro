@@ -1,10 +1,12 @@
 ---
 interface Props {
   currentLang?: string;
+  currentPage?: string;
 }
 
-const { currentLang = "fr" } = Astro.props;
+const { currentLang = "fr", currentPage = "" } = Astro.props;
 const currentYear = new Date().getFullYear();
+const isPerformancePage = currentPage === "conseil";
 
 const company = {
   name: "SAS ABSIG CONSULTING",
@@ -19,7 +21,8 @@ const company = {
   tva: "FR 52 914 022 736",
 };
 
-const whatsappNumber = "33682267342";
+const contactUrl = isPerformancePage ? "/conseil/contact/" : currentLang === "en" ? "/en/contact" : "/contact";
+const contactCta = isPerformancePage ? "Parlons de votre besoin" : currentLang === "en" ? "Request a quote" : "Demander un devis";
 
 // Bilingual content
 const t = currentLang === 'en' ? {
@@ -29,6 +32,7 @@ const t = currentLang === 'en' ? {
   nav: "Navigation",
   home: "Home",
   services: "Our Expertise",
+  consulting: "Consulting (French)",
   about: "About Us",
   contactPage: "Contact",
   legal: "Legal Notice & Terms",
@@ -41,6 +45,7 @@ const t = currentLang === 'en' ? {
   bottom: "Personalized Recruitment • Fast • Secure • Compliant",
   homeUrl: "/en/",
   servicesUrl: "/en/services",
+  consultingUrl: "/conseil/",
   aboutUrl: "/en/about",
   contactUrl: "/en/contact",
   legalUrl: "/en/legal",
@@ -52,6 +57,7 @@ const t = currentLang === 'en' ? {
   nav: "Navigation",
   home: "Accueil",
   services: "Nos Expertises",
+  consulting: "Conseil & Performance",
   about: "Qui sommes-nous ?",
   contactPage: "Contact",
   legal: "Mentions Légales & CGV",
@@ -64,11 +70,27 @@ const t = currentLang === 'en' ? {
   bottom: "Recrutement personnalisé • Rapide • Sécurisé • Conforme",
   homeUrl: "/",
   servicesUrl: "/services",
+  consultingUrl: "/conseil/",
   aboutUrl: "/a-propos",
   contactUrl: "/contact",
   legalUrl: "/mentions-legales",
   docUrl: "/documentation/saat",
 };
+
+const companyTagline = isPerformancePage
+  ? "Conseil en performance commerciale et management"
+  : t.tagline;
+const footerTopicTitle = isPerformancePage
+  ? currentLang === "en" ? "Consulting services" : "Accompagnements"
+  : t.sectors;
+const footerTopics = isPerformancePage
+  ? currentLang === "en"
+    ? ["Sales coaching", "Management consulting", "Organizational audit", "Executive coaching"]
+    : ["Coaching commercial", "Conseil en management", "Audit organisationnel", "Coaching de direction"]
+  : [t.sector1, t.sector2, t.sector3, t.sector4];
+const footerBottom = isPerformancePage
+  ? currentLang === "en" ? "Commercial, management and organizational support" : "Conseil commercial • Management • Organisation"
+  : t.bottom;
 ---
 
 <footer class="site-footer" role="contentinfo">
@@ -78,7 +100,7 @@ const t = currentLang === 'en' ? {
       <!-- Column 1: Company -->
       <div>
         <strong style="color: #d4af37;">{company.name}</strong><br>
-        <span class="text-sm opacity-75">{t.tagline}</span><br>
+        <span class="text-sm opacity-75">{companyTagline}</span><br>
         <div style="margin-top: 15px; line-height: 1.8;">
           {company.address}<br>
           {company.zip} {company.city}, France<br>
@@ -99,7 +121,7 @@ const t = currentLang === 'en' ? {
           📧 <a href={`mailto:${company.email}`}>{company.email}</a>
         </div>
         <div style="margin-top: 15px;">
-          <a href={t.contactUrl} class="footer-cta">{t.cta}</a>
+          <a href={contactUrl} class="footer-cta">{contactCta}</a>
         </div>
       </div>
 
@@ -108,6 +130,7 @@ const t = currentLang === 'en' ? {
         <strong>{t.nav}</strong>
         <a href={t.homeUrl}>{t.home}</a>
         <a href={t.servicesUrl}>{t.services}</a>
+        <a href={t.consultingUrl}>{t.consulting}</a>
         <a href={t.aboutUrl}>{t.about}</a>
         <a href={t.contactUrl}>{t.contactPage}</a>
         <a href={t.legalUrl}>{t.legal}</a>
@@ -116,19 +139,16 @@ const t = currentLang === 'en' ? {
 
       <!-- Column 4: Sectors -->
       <div>
-        <strong>{t.sectors}</strong><br>
+        <strong>{footerTopicTitle}</strong><br>
         <div style="margin-top: 10px; line-height: 1.8; font-size: 0.9rem;">
-          • {t.sector1}<br>
-          • {t.sector2}<br>
-          • {t.sector3}<br>
-          • {t.sector4}
+          {footerTopics.map((topic) => <div>• {topic}</div>)}
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
       <span>{t.copyright}</span>
-      <span>{t.bottom}</span>
+      <span>{footerBottom}</span>
     </div>
   </div>
 </footer>

@@ -4,14 +4,17 @@ import Logo from './Logo.astro';
 interface Props {
   currentPage?: string;
   currentLang?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
 }
 
-const { currentPage = "", currentLang = "fr" } = Astro.props;
+const { currentPage = "", currentLang = "fr", ctaHref, ctaLabel } = Astro.props;
 
 // Menu spécifique ABSIG (FR)
 const navItemsFr = [
   { label: "Accueil", href: "/", id: "index" },
   { label: "Nos Expertises", href: "/services", id: "services" },
+  { label: "Conseil", href: "/conseil/", id: "conseil" },
   { label: "Test SAAT™", href: "/test-saat", id: "test-saat" },
   { label: "À Propos", href: "/a-propos", id: "a-propos" },
   { label: "Contact", href: "/contact", id: "contact" }
@@ -21,6 +24,7 @@ const navItemsFr = [
 const navItemsEn = [
   { label: "Home", href: "/en/", id: "index" },
   { label: "Expertise", href: "/en/services", id: "services" },
+  { label: "Consulting (FR)", href: "/conseil/", id: "conseil" },
   { label: "SAAT™ Test", href: "/en/test-saat", id: "test-saat" },
   { label: "About Us", href: "/en/about", id: "a-propos" },
   { label: "Contact", href: "/en/contact", id: "contact" }
@@ -28,10 +32,35 @@ const navItemsEn = [
 
 const navItems = currentLang === 'en' ? navItemsEn : navItemsFr;
 const whatsappNumber = "33682267342";
+const consultationLink = currentPage === "conseil";
+const resolvedCtaHref = ctaHref || `https://wa.me/${whatsappNumber}`;
+const resolvedCtaLabel = ctaLabel || (currentLang === 'en' ? 'Get a Quote' : 'Devis Gratuit');
 
-// Language Switcher Logic
-const switchLangUrl = currentLang === 'fr' ? `/en${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}` : Astro.url.pathname.replace('/en', '') || '/';
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const languageSwitchTargets: Record<string, string> = {
+  '/': '/en/',
+  '/en': '/',
+  '/services': '/en/services',
+  '/en/services': '/services',
+  '/test-saat': '/en/test-saat',
+  '/en/test-saat': '/test-saat',
+  '/a-propos': '/en/about',
+  '/en/about': '/a-propos',
+  '/contact': '/en/contact',
+  '/en/contact': '/contact',
+  '/documentation/saat': '/en/test-saat',
+  '/mentions-legales': '/en/legal',
+  '/en/legal': '/mentions-legales',
+  '/resultats-test': '/en/test-saat'
+};
+const switchLangUrl = consultationLink
+  ? '/en/'
+  : languageSwitchTargets[currentPath] || (currentLang === 'en' ? '/' : '/en/');
 const switchLangLabel = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
+const bottomContactHref = consultationLink ? "/conseil/contact/" : `https://wa.me/${whatsappNumber}`;
+const bottomExpertise = consultationLink
+  ? { href: "/conseil/", label: currentLang === 'en' ? "Consulting (FR)" : "Conseil", id: "conseil" }
+  : { href: navItems[1].href, label: currentLang === 'en' ? "Expertise" : "Expertises", id: "services" };
 
 ---
 
@@ -48,7 +77,12 @@ const switchLangLabel = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
         <a href={item.href} class={currentPage === item.id ? "active" : ""}>{item.label}</a>
       ))}
       <a href={switchLangUrl} class="lang-switch" style="margin-left: 10px; font-weight: bold;">{switchLangLabel}</a>
-      <a href={`https://wa.me/${whatsappNumber}`} class="header-cta" target="_blank">{currentLang === 'en' ? 'Get a Quote' : 'Devis Gratuit'}</a>
+      <a
+        href={resolvedCtaHref}
+        class="header-cta"
+        target={resolvedCtaHref.startsWith('https://') ? "_blank" : undefined}
+        rel={resolvedCtaHref.startsWith('https://') ? "noopener noreferrer" : undefined}
+      >{resolvedCtaLabel}</a>
     </nav>
   </div>
 </header>
@@ -76,16 +110,21 @@ const switchLangLabel = currentLang === 'fr' ? '🇬🇧 EN' : '🇫🇷 FR';
     </svg>
     <span>{navItems[0].label}</span>
   </a>
-  <a href={navItems[1].href} class={`bottom-nav-item ${currentPage === "services" ? "active" : ""}`}>
+  <a href={bottomExpertise.href} class={`bottom-nav-item ${currentPage === bottomExpertise.id ? "active" : ""}`}>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="3" y="3" width="7" height="7"></rect>
       <rect x="14" y="3" width="7" height="7"></rect>
       <rect x="14" y="14" width="7" height="7"></rect>
       <rect x="3" y="14" width="7" height="7"></rect>
     </svg>
-    <span>Expertises</span>
+    <span>{bottomExpertise.label}</span>
   </a>
-  <a href={`https://wa.me/${whatsappNumber}`} class="bottom-nav-item book-btn" target="_blank" rel="noopener noreferrer">
+  <a
+    href={bottomContactHref}
+    class="bottom-nav-item book-btn"
+    target={bottomContactHref.startsWith('https://') ? "_blank" : undefined}
+    rel={bottomContactHref.startsWith('https://') ? "noopener noreferrer" : undefined}
+  >
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
       <line x1="16" y1="2" x2="16" y2="6"></line>

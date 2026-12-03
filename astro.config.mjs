@@ -1,9 +1,8 @@
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://absigg.netlify.app',
+  site: 'https://www.absig-consulting.fr',
   integrations: [],
   build: {
     inlineStylesheets: 'auto'

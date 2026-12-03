@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/performance.css';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  breadcrumbItems?: Array<{ name: string; url: string }>;
+}
+
+const { title, description, heading, intro, breadcrumbItems } = Astro.props;
+const pageBreadcrumbs = breadcrumbItems || [
+  { name: "Accueil", url: "/" },
+  { name: "Conseil & Performance", url: "/conseil/" }
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  currentPage="conseil"
+  breadcrumbItems={pageBreadcrumbs}
+  languageAlternates={false}
+  headerCtaHref="/conseil/contact/"
+  headerCtaLabel="Parlons de votre besoin"
+>
+  <section class="performance-hero">
+    <div class="performance-container">
+      <p class="performance-eyebrow">ABSIG Performance · Conseil et accompagnement</p>
+      <h1>{heading}</h1>
+      <p class="performance-intro">{intro}</p>
+      <div class="performance-actions">
+        <a class="performance-button" href="/conseil/contact/">Parlons de votre besoin</a>
+        <a class="performance-text-link" href="/conseil/">Découvrir ABSIG Performance</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="performance-container performance-content">
+    <slot />
+  </div>
+
+  <section class="performance-cta">
+    <div class="performance-container performance-cta-inner">
+      <div>
+        <p class="performance-eyebrow">Premier échange</p>
+        <h2>Faisons le point sur votre situation</h2>
+        <p>Décrivez-nous votre besoin. Nous échangerons sur le contexte, vos objectifs et le format adapté.</p>
+      </div>
+      <a class="performance-button performance-button-light" href="/conseil/contact/">Prendre contact</a>
+    </div>
+  </section>
+</BaseLayout>

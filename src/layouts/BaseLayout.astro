@@ -21,6 +21,9 @@ interface Props {
   canonical?: string;
   breadcrumbItems?: Array<{ name: string; url: string }>;
   currentLang?: string;
+  languageAlternates?: boolean;
+  headerCtaHref?: string;
+  headerCtaLabel?: string;
 }
 
 const {
@@ -30,12 +33,16 @@ const {
   ogImage = "/assets/img/hero/hero-default.webp",
   canonical,
   breadcrumbItems,
-  currentLang = "fr"
+  currentLang = "fr",
+  languageAlternates = true,
+  headerCtaHref,
+  headerCtaLabel
 } = Astro.props;
 
 const canonicalUrl = canonical || Astro.url.pathname;
-const siteUrl = "https://absigg.netlify.app";
-const fullCanonical = `${siteUrl}${canonicalUrl}`;
+const siteUrl = "https://www.absig-consulting.fr";
+const fullCanonical = new URL(canonicalUrl, siteUrl).toString();
+const fullOgImage = new URL(ogImage, siteUrl).toString();
 
 // Hreflang: compute alternate URLs
 const isEnglish = currentLang === 'en';
@@ -48,13 +55,13 @@ const jsonLdData = JSON.stringify({
   "@type": "LocalBusiness",
   "name": "ABSIG Consulting",
   "alternateName": "SAS ABSIG CONSULTING",
-  "url": "https://absigg.netlify.app",
-  "logo": "https://absigg.netlify.app/assets/img/logo.png",
+  "url": siteUrl,
+  "logo": `${siteUrl}/assets/img/logo.png`,
   "description": isEnglish 
     ? "European recruitment platform specializing in Hospitality, Construction and IT sectors. Based in Valbonne, French Riviera."
     : "Plateforme de recrutement européen spécialisée dans l'Hôtellerie, le BTP et l'Informatique. Basée à Valbonne, Côte d'Azur.",
   "telephone": "+33682267342",
-  "email": "contact@absig-consulting.fr",
+  "email": "absig2consulting@gmail.com",
   "address": { "@type": "PostalAddress", "streetAddress": "120 Route des Macarons", "addressLocality": "Valbonne", "postalCode": "06560", "addressRegion": "Alpes-Maritimes", "addressCountry": "FR" },
   "geo": { "@type": "GeoCoordinates", "latitude": 43.6287565, "longitude": 7.0422558 },
   "hasMap": "https://maps.app.goo.gl/MDUTzdvspSzJDDsp6",
@@ -83,9 +90,13 @@ const showJsonLd = currentPage === 'index';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={fullCanonical} />
-    <link rel="alternate" hreflang="fr" href={`${siteUrl}${frPath}`} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}${enPath}`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${frPath}`} />
+    {languageAlternates && (
+      <>
+        <link rel="alternate" hreflang="fr" href={`${siteUrl}${frPath}`} />
+        <link rel="alternate" hreflang="en" href={`${siteUrl}${enPath}`} />
+        <link rel="alternate" hreflang="x-default" href={`${siteUrl}${frPath}`} />
+      </>
+    )}
     
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#d4af37" />
@@ -94,13 +105,13 @@ const showJsonLd = currentPage === 'index';
     <meta property="og:url" content={fullCanonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={fullOgImage} />
     
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={fullCanonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={fullOgImage} />
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,16 +123,21 @@ const showJsonLd = currentPage === 'index';
   <body data-page={currentPage}>
     <CookieBanner currentLang={currentLang} />
     <a href="#main-content" class="skip-link">{skipLinkText}</a>
-    <Header currentPage={currentPage} currentLang={currentLang} />
+    <Header
+      currentPage={currentPage}
+      currentLang={currentLang}
+      ctaHref={headerCtaHref}
+      ctaLabel={headerCtaLabel}
+    />
     {breadcrumbItems && breadcrumbItems.length > 0 && (
       <Breadcrumb items={breadcrumbItems} />
     )}
     <main id="main-content" role="main">
       <slot />
     </main>
-    <Footer currentLang={currentLang} />
-    <WhatsAppButton currentLang={currentLang} />
-    <Chatbot currentLang={currentLang} />
+    <Footer currentLang={currentLang} currentPage={currentPage} />
+    <WhatsAppButton currentLang={currentLang} currentPage={currentPage} />
+    {currentPage !== 'conseil' && <Chatbot currentLang={currentLang} />}
 
     <!-- Initialize AOS -->
     <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

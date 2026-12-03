@@ -1,12 +1,14 @@
 ---
 interface Props {
   currentLang?: string;
+  currentPage?: string;
 }
 
-const { currentLang = 'fr' } = Astro.props;
+const { currentLang = 'fr', currentPage = '' } = Astro.props;
 const whatsappNumber = "33682267342"; // Format international sans '+'
+const isPerformancePage = currentPage === 'conseil';
 
-const t = currentLang === 'en' ? {
+const recruitmentText = currentLang === 'en' ? {
   message: "Hello, I'm interested in your recruitment services.",
   label: "Quick Quote",
   ariaLabel: "Contact via WhatsApp"
@@ -15,6 +17,17 @@ const t = currentLang === 'en' ? {
   label: "Devis Rapide",
   ariaLabel: "Contacter par WhatsApp"
 };
+
+const performanceText = currentLang === 'en' ? {
+  message: "Hello, I would like to discuss a commercial, management, or organizational support need.",
+  label: "Discuss a need",
+  ariaLabel: "Contact ABSIG Performance via WhatsApp"
+} : {
+  message: "Bonjour, je souhaite échanger au sujet d’un accompagnement commercial, managérial ou organisationnel.",
+  label: "Parlons-en",
+  ariaLabel: "Contacter ABSIG Performance via WhatsApp"
+};
+const t = isPerformancePage ? performanceText : recruitmentText;
 
 const whatsappMessage = encodeURIComponent(t.message);
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;

@@ -91,8 +91,8 @@ const totalPages = Math.ceil(questions.length / QUESTIONS_PER_PAGE);
 
         <div class="saat-info-card" data-aos="fade-up" data-aos-delay="400">
           <div class="saat-info-icon">🔒</div>
-          <h3>100% Confidential</h3>
-          <p>Compliant with Data Protection regulations (<strong>GDPR</strong>). Data processed in strict confidentiality.</p>
+          <h3>Data protection</h3>
+          <p>See our <a href="/en/legal">legal notice</a> for information about data processing.</p>
         </div>
 
       </div>
@@ -764,7 +764,7 @@ document.addEventListener('DOMContentLoaded', function() {
         aCode += (val === 'OUI' ? '2' : (val === 'PLUS_OU_MOINS' ? '1' : '0'));
     }
     const compactData = btoa(encodeURIComponent(pInfo)).replace(/=/g, '') + '.' + aCode;
-    const resultsLink = `https://absigg.netlify.app/resultats-test?v=2&d=${compactData}`;
+    const resultsLink = `https://www.absig-consulting.fr/resultats-test?v=2&d=${compactData}`;
 
     let msg = '🧠 *RÉSULTAT TEST SAAT™*\n\n';
     msg += `*Candidat:* ${profile.fullName}\n`;
@@ -787,7 +787,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (i % 10 === 0) { msg += line.trim() + '\n'; line = ''; }
     }
     if (line.trim()) msg += line.trim() + '\n';
-    msg += '\n_Sent from absigg.netlify.app (EN)_';
+    msg += '\n_Sent from www.absig-consulting.fr (EN)_';
 
     const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
     window.open(waUrl, '_blank');
