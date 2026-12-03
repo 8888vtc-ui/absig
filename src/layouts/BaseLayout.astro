@@ -40,7 +40,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = canonical || Astro.url.pathname;
-const siteUrl = "https://www.absig-consulting.fr";
+const siteUrl = "https://absigg.netlify.app";
 const fullCanonical = new URL(canonicalUrl, siteUrl).toString();
 const fullOgImage = new URL(ogImage, siteUrl).toString();
 

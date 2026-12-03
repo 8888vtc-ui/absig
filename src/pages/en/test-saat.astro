@@ -764,7 +764,10 @@ document.addEventListener('DOMContentLoaded', function() {
         aCode += (val === 'OUI' ? '2' : (val === 'PLUS_OU_MOINS' ? '1' : '0'));
     }
     const compactData = btoa(encodeURIComponent(pInfo)).replace(/=/g, '') + '.' + aCode;
-    const resultsLink = `https://www.absig-consulting.fr/resultats-test?v=2&d=${compactData}`;
+    const resultsUrl = new URL('/resultats-test', window.location.origin);
+    resultsUrl.searchParams.set('v', '2');
+    resultsUrl.searchParams.set('d', compactData);
+    const resultsLink = resultsUrl.href;
 
     let msg = '🧠 *RÉSULTAT TEST SAAT™*\n\n';
     msg += `*Candidat:* ${profile.fullName}\n`;
@@ -787,7 +790,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (i % 10 === 0) { msg += line.trim() + '\n'; line = ''; }
     }
     if (line.trim()) msg += line.trim() + '\n';
-    msg += '\n_Sent from www.absig-consulting.fr (EN)_';
+    msg += '\n_Sent from ABSIG Consulting (EN)_';
 
     const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
     window.open(waUrl, '_blank');

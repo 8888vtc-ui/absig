@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
-const siteUrl = 'https://www.absig-consulting.fr';
+const siteUrl = 'https://absigg.netlify.app';
 const distDirectory = path.join(directory, 'dist');
 
 function getHtmlFiles(currentDirectory) {

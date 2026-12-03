@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://www.absig-consulting.fr/sitemap.xml
+Sitemap: https://absigg.netlify.app/sitemap.xml

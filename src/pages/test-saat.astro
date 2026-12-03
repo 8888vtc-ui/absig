@@ -768,13 +768,10 @@ document.addEventListener('DOMContentLoaded', function() {
         aCode += (val === 'OUI' ? '2' : (val === 'PLUS_OU_MOINS' ? '1' : '0'));
     }
     const compactData = btoa(encodeURIComponent(pInfo)).replace(/=/g, '') + '.' + aCode;
-    const resultsLink = `https://www.absig-consulting.fr/resultats-test?v=2&d=${compactData}`;
-    // const resultsLink = `${window.location.origin}/resultats-test?data=${encodedData}`; // For dev/test if needed, sticking to absolute prod URL as requested or relative? Let's use absolute for WhatsApp sharing to work for recruiter.
-    
-    // Actually, for local testing, window.location.origin is better, but for WhatsApp sending to someone else, it needs to be the public URL.
-    // I will use a relative link for the redirect, but the WhatsApp message needs the public link.
-    // Since I don't know if the user has a public URL yet, I'll use the domain `absig-consulting.fr` as a placeholder or `window.location.href` base.
-    // Let's assume the user wants to send it to the recruiter.
+    const resultsUrl = new URL('/resultats-test', window.location.origin);
+    resultsUrl.searchParams.set('v', '2');
+    resultsUrl.searchParams.set('d', compactData);
+    const resultsLink = resultsUrl.href;
     
     // Construct WhatsApp Message
     let msg = '🧠 *RÉSULTAT TEST SAAT™*\n\n';
