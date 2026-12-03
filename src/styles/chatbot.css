@@ -6,7 +6,7 @@
 /* === DESKTOP === */
 .chatbot-container {
     position: fixed;
-    top: 20px;
+    bottom: 160px;
     right: 20px;
     z-index: 9999;
 }
@@ -53,11 +53,11 @@
 
 .chatbot-window {
     position: fixed;
-    top: 80px;
+    bottom: 220px;
     right: 20px;
     width: 380px;
     max-width: calc(100vw - 40px);
-    max-height: calc(100vh - 120px);
+    max-height: calc(100vh - 240px);
     background: #0a0a0a;
     border: 1px solid rgba(212, 175, 55, 0.3);
     border-radius: 12px;
