@@ -413,8 +413,8 @@ const totalPages = Math.ceil(questions.length / QUESTIONS_PER_PAGE);
         <!-- SUCCESS MESSAGE -->
         <div class="success-message" id="successMessage">
           <div class="success-icon">✅</div>
-          <h3>Test envoyé avec succès !</h3>
-          <p>Merci pour votre participation. Notre équipe analysera les résultats et vous recontactera dans les plus brefs délais.</p>
+          <h3>Test terminé</h3>
+          <p>Votre message est prêt dans WhatsApp. Vérifiez-le et envoyez-le pour transmettre vos réponses.</p>
           <a href="/" class="saat-cta-btn" style="margin-top: 2rem; display: inline-flex;">Retour à l'accueil</a>
         </div>
 
@@ -795,13 +795,12 @@ document.addEventListener('DOMContentLoaded', function() {
       submitSection.style.display = 'none';
       successMessage.classList.add('visible');
       
-      // Optional: Redirect user to results page after a delay so they can see their own result?
-      // Let's add a button in success message to view results.
-      const successCta = document.querySelector('.saat-cta-btn');
+      const successCta = successMessage.querySelector('.saat-cta-btn');
       if(successCta) {
           successCta.textContent = "Voir mon résultat détaillé";
-          successCta.href = `/resultats-test?data=${encodedData}`;
+          successCta.href = resultsLink;
           successCta.target = "_blank";
+          successCta.rel = "noopener noreferrer";
       }
       
     }, 500);

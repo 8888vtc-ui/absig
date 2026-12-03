@@ -44,10 +44,22 @@ const siteUrl = "https://absigg.netlify.app";
 const fullCanonical = new URL(canonicalUrl, siteUrl).toString();
 const fullOgImage = new URL(ogImage, siteUrl).toString();
 
-// Hreflang: compute alternate URLs
 const isEnglish = currentLang === 'en';
-const frPath = isEnglish ? canonicalUrl.replace(/^\/en/, '') || '/' : canonicalUrl;
-const enPath = isEnglish ? canonicalUrl : `/en${canonicalUrl === '/' ? '/' : canonicalUrl}`;
+const alternatePaths: Record<string, [string, string]> = {
+  '/': ['/', '/en/'],
+  '/en': ['/', '/en/'],
+  '/services': ['/services/', '/en/services/'],
+  '/en/services': ['/services/', '/en/services/'],
+  '/test-saat': ['/test-saat/', '/en/test-saat/'],
+  '/en/test-saat': ['/test-saat/', '/en/test-saat/'],
+  '/a-propos': ['/a-propos/', '/en/about/'],
+  '/en/about': ['/a-propos/', '/en/about/'],
+  '/contact': ['/contact/', '/en/contact/'],
+  '/en/contact': ['/contact/', '/en/contact/'],
+  '/mentions-legales': ['/mentions-legales/', '/en/legal/'],
+  '/en/legal': ['/mentions-legales/', '/en/legal/']
+};
+const alternates = alternatePaths[canonicalUrl.replace(/\/+$/, '') || '/'];
 const skipLinkText = isEnglish ? 'Skip to main content' : 'Aller au contenu principal';
 
 const jsonLdData = JSON.stringify({
@@ -90,11 +102,11 @@ const showJsonLd = currentPage === 'index';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={fullCanonical} />
-    {languageAlternates && (
+    {languageAlternates && alternates && (
       <>
-        <link rel="alternate" hreflang="fr" href={`${siteUrl}${frPath}`} />
-        <link rel="alternate" hreflang="en" href={`${siteUrl}${enPath}`} />
-        <link rel="alternate" hreflang="x-default" href={`${siteUrl}${frPath}`} />
+        <link rel="alternate" hreflang="fr" href={`${siteUrl}${alternates[0]}`} />
+        <link rel="alternate" hreflang="en" href={`${siteUrl}${alternates[1]}`} />
+        <link rel="alternate" hreflang="x-default" href={`${siteUrl}${alternates[0]}`} />
       </>
     )}
     
